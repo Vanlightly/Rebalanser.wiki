@@ -8,6 +8,20 @@ Balance activity over a group of resources within a group of nodes. Each node in
 - Consume a group of resources such as file shares, FTPs, S3 buckets between the instances of a scaled out application.
 - Create an application cluster that consumes a single resource in a highly available manner. The cluster leader (Coordinator) consumes the single resource and the slaves (Followers) remain idle in backup in case the leader dies.
 
+## Concepts
+
+Rebalanser is a code library. When a RebalanserContext starts, it acts as a node in a Resource Group. A resource group is a group of nodes that collaborate to consume a group of resources. An example would be like Kafka's consumer groups where a group of consumers consume the partitions of a given topic.
+
+When a node becomes active it notifies the other nodes. One node is the Coordinator and the rest are Followers. The Coordinator has the job to monitor the coming and going of other consumers and of resources.
+
+Whenever there is a change in consumers and/or resources, a rebalancing is triggered:
+
+1. The Coordinator orders all Followers to stop activity.
+2. Once activity has stopped the Coordinator distributes the resource identifiers equally between the Followers and itself.
+3. The final step is that the Coordinator notifies each Follower of the resources it has been assigned and can start its activity (consuming, reading, writing etc).
+
+Leader election determines who the Coordinator is. If the Coordinator dies, then a Follower takes its place. Coordination between nodes is performed within the Rebalanser code library and a central data store, currently either SQL Server or Hashicorp Consul (in development).
+
 ## Backends
 
 - SQL Server
