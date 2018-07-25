@@ -1,18 +1,17 @@
 ## HeartbeatSeconds
 
-Having a low value for HeartbeatSeconds will make rebalancing trigger faster. If you have a large number of consumers it will also place more load on your data store (SQL Server for example). If you have a large number of application instances in your group and a very low HeartbeatSeconds value then make sure you measure the impact.
+Having a low value for HeartbeatSeconds will make rebalancing trigger faster. If you have a large number of application instances (nodes), it will also place more load on your data store (SQL Server for example). If you have a large number of application instances in your group and a very low HeartbeatSeconds value then make sure you measure the impact.
 
 
 ## LeaseExpirySeconds
 
 The LeaseExpirySeconds value must be higher than the HeartbeatSeconds value. I recommend at least double. If the two values are closer together then things like GC pauses or network latency could trigger a rebalancing even though no nodes have died.
 
-If you make the value very large then rebalancing when a consumer dies will be delayed for that period of time.
-
+If you make the value very large then rebalancing will be triggered after a long delay. So there is a balance between HeartbeatSeconds and LeaseExpirySeconds, depending on what you want to optimize for.
 
 ## Debugging - Single Application
 
-When your application is in break mode during debugging, the RebalanserContext is paused as well. Normally you will be running a single application which means there are no Followers who could take over as Coordinator during that time. SO effectively there is no impact when running a single application.
+When your application is in break mode during debugging, the RebalanserContext is paused as well. Normally you will be running a single application which means there are no Followers who could take over as Coordinator during that time. So effectively there is no impact when running a single application.
 
 ## Debugging - Application in Cluster
 
