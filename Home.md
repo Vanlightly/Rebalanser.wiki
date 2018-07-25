@@ -93,7 +93,7 @@ namespace ExampleWorkerApp
                 context.OnError += (sender, args) =>
                     LogInfo($"Error: {args.Message}, automatic recovery set to: {args.AutoRecoveryEnabled}, Exception: {args.Exception.Message}");
 
-                await context.StartAsync("CustomerWorkGroup", new ContextOptions() { AutoRecoveryOnError = true, RestartDelay = TimeSpan.FromSeconds(30) });
+                await context.StartAsync("MyConsumerGroup", new ContextOptions() { AutoRecoveryOnError = true, RestartDelay = TimeSpan.FromSeconds(30) });
 
                 Console.WriteLine("Press enter to shutdown");
                 while (!Console.KeyAvailable)
